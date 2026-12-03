@@ -3,7 +3,7 @@ import cors from 'cors'
 import dotenv from 'dotenv'
 import connectDB from './config/db.js';
 import dns from "node:dns";
-
+import userRoute from '../backend/router/userRouter.js'
 dns.setServers([
     "8.8.8.8",
     "8.8.4.4"
@@ -25,6 +25,8 @@ app.use(cors({
 app.get('/',(req,res)=>{
     res.send("Registration API is running")
 })
+
+app.use('/api/v1',userRoute)
 
 
 const startServer = async ()=>{

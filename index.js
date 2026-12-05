@@ -1,39 +1,48 @@
-const form = document.querySelector('#form')
-const msg = document.querySelector('#message')
 
-form.addEventListener('submit', async(e)=>{
+const form = document.querySelector('#form');
+const msg = document.querySelector('#message');
+
+form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const name = document.querySelector("#name")
-    const password = document.querySelector("#password")
-    const email = document.querySelector("#email")
+    const name = document.querySelector("#name").value;
+    const password = document.querySelector("#password").value;
+    const email = document.querySelector("#email").value;
 
-    const form = {
-        "name":name,
-        "password":password,
-        "email":email
-    }
+    const f = {
+        name,
+        password,
+        email
+    };
 
-    try{
-        const res = await axios.post(
-            'http://localhost:8000/api/v1/submit',
-            form,
-            "headers"{"Content-Type":'application/json'}
-        )
+    try {
+        const res = await fetch(
+            'http://localhost:3000/api/v1/submit',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(f)
+            }
+        );
 
-        if(res.sucess){
-            msg.textContent = 'Form Submitted sucessfull'
-            msg.style.color = 'green'
-            form.reset()
-        }else{
-            msg.textContent = 'Submition error(duplicate or something I guess)';
-            msg.style.color = 'red'
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+            msg.textContent = 'Form submitted successfully!';
+            msg.style.color = 'green';
+            console.log(data)
+            form.reset();
+        } else {
+            msg.textContent = data.message || 'Submission failed!';
+            msg.style.color = 'red';
         }
 
-    }catch(error){
-        msg.textContent = 'Server error';
+    } catch (error) {
+        msg.textContent = 'Server error!';
         msg.style.color = 'red';
 
-        console.log(error)
+        console.error(error);
     }
 });

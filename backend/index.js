@@ -9,7 +9,7 @@ dns.setServers([
     "8.8.4.4"
 ]);
 
-dotenv.config({});
+dotenv.config();
 
 const app = express();
 // PORT
@@ -17,9 +17,7 @@ const PORT = process.env.PORT || 8000
 
 //middlewere 
 app.use(express.json())
-app.use(cors({
-    origin:'http://127.0.0.1:5500/index.html'
-}))
+app.use(cors())
 
 //routes
 app.get('/',(req,res)=>{

@@ -13,7 +13,7 @@ export const submitForm = async (req,res)=>{
             })
         }
 
-        const u = await user.findOne({email})
+        let u = await user.findOne({email})
 
         if(u){
             return res.status(400).json({
